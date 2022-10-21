@@ -4,16 +4,18 @@ Installers are used to download and install Docker images. Running a simple serv
 
 `curl https://radia.run | bash -s vagrant-sirepo-dev`
 
-or 
+or if you are using [home-env](https://github.com/biviosoftware/home-env):
 
 `radia_run vagrant-sirepo-dev`
 
 to download and run the specified installer (in this case, `vagrant-sirepo-dev`).
-Both of these commands will run a version of `index.sh` which will run `install.sh` from the install server.  
+Both of these commands will run a version of [`index.sh`](https://github.com/radiasoft/download/blob/master/bin/index.sh) which will request the main program [`install.sh`](https://github.com/radiasoft/download/blob/master/bin/install.sh) from the install server. 
 
-If you have set $install_server locally (see "Development Notes" in README.md), the local version of `download/bin/install.sh` will be used.
+[this should be explained later, try to get to the main points first]
+If you have set then environment variable `$install_server` (see [Development Notes](FIXME)), you can  of `download/bin/install.sh` will be used.
 Otherwise, github.com is the default install server (this is used as the install server in production).
 
+[describe this less literally. what's the purpose of an installer? how do you write an installer?]
 Once in `install.sh`, the code enters `install_main`. `install_main` goes through:
 
 1. `install_init_vars`: Initializes variables for debugging and clean install.
