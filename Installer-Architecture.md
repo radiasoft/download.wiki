@@ -1,4 +1,6 @@
-### Installer Architecture
+## Installer Architecture
+
+### Purpose of Installers
 
 Installers are used to download and install Docker images. Running a simple server to serve the installers allows the following simple commands:
 
@@ -8,11 +10,13 @@ or if you are using [home-env](https://github.com/biviosoftware/home-env):
 
 `radia_run vagrant-sirepo-dev`
 
-to download and run the specified installer (in this case, `vagrant-sirepo-dev`).
+to download and run the specified installer (in this case, `vagrant-sirepo-dev`). 
 Both of these commands will run a version of [`index.sh`](https://github.com/radiasoft/download/blob/master/bin/index.sh) which will request the main program [`install.sh`](https://github.com/radiasoft/download/blob/master/bin/install.sh) from the install server. 
 
+### What happens before an installer is run
+
 [this should be explained later, try to get to the main points first]
-If you have set then environment variable `$install_server` (see [Development Notes](FIXME)), you can  of `download/bin/install.sh` will be used.
+If you have set the environment variable `$install_server` (see [Development Notes](FIXME)), the local version of `download/bin/install.sh` will be used.
 Otherwise, github.com is the default install server (this is used as the install server in production).
 
 [describe this less literally. what's the purpose of an installer? how do you write an installer?]
@@ -43,7 +47,6 @@ how are variables cascaded inside subshells, docker etc.
 ### TODO How to call other installers
 how to call other installers (note: discussion here between install_repo and install_repo_eval -- not sure myself what should be default)
 
-### install.sh
 `./bin/install.sh` contains functions that can be called within installers.
 
 ### TODO How to Debug
