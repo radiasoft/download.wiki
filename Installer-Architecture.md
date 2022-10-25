@@ -1,8 +1,8 @@
 ## Installer Architecture
 
-### Purpose of Installers
+The purpose of an installer is to allow users to run a script dynamically on any computer that has curl and bash. Usually this is to add new packages or configuration to an existing computer or virtual machine.
 
-Installers are used to download and install Docker images. Running a simple server to serve the installers allows the following simple commands:
+Running a simple server to serve the installers allows the following simple commands:
 
 `curl https://radia.run | bash -s vagrant-sirepo-dev`
 
@@ -12,6 +12,16 @@ or if you are using [home-env](https://github.com/biviosoftware/home-env):
 
 to download and run the specified installer (in this case, `vagrant-sirepo-dev`). 
 Both of these commands will run a version of [`index.sh`](https://github.com/radiasoft/download/blob/master/bin/index.sh) which will request the main program [`install.sh`](https://github.com/radiasoft/download/blob/master/bin/install.sh) from the install server. 
+
+When writing an installer, there are decisions with tradeoffs to consider. The installer can be included in `radiasoft/download/installers`, or it can be located in its own repo. There are pros and cons to using a modular vs mono repo approach. For example, in the case of the python-ci installer, it is included in the download repo because it is used across multiple repos and is okay to be accessed by any user.
+
+There are also decisions to make about the resources the installer will use and how it will get them. 
+
+Parameters can be cascaded from the installer. For example, `build_docker_post_hook` is passed from `sirepo-ci-build` when calling `install_repo container-build` and ends up being used in `radiasoft/containers` `build_image()`.
+
+Installers can call other installers with `install_repo` or `install_repo_eval`.
+
+Files that need to be passed from the installer can be provided as heredocs, such as the scripts in `sirepo-ci-build`.
 
 ### What happens before an installer is run
 
@@ -40,13 +50,5 @@ Parameters that can be changed from the command line:
 * verbose: sets `$install_verbose` to 1
 
 Additional arguments are added to `install_extra_args` and passed to the installer's main function.
-
-### TODO Cascading Variables
-how are variables cascaded inside subshells, docker etc.
-
-### TODO How to call other installers
-how to call other installers (note: discussion here between install_repo and install_repo_eval -- not sure myself what should be default)
-
-`./bin/install.sh` contains functions that can be called within installers.
 
 ### TODO How to Debug
