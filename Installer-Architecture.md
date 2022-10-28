@@ -13,7 +13,11 @@ or if you are using [home-env](https://github.com/biviosoftware/home-env):
 to download and run the specified installer (in this case, `vagrant-sirepo-dev`). 
 Both of these commands will run a version of [`index.sh`](https://github.com/radiasoft/download/blob/master/bin/index.sh) which will request the main program [`install.sh`](https://github.com/radiasoft/download/blob/master/bin/install.sh) from the install server. 
 
-When writing an installer, there are decisions with tradeoffs to consider. The installer can be included in `radiasoft/download/installers`, or it can be located in its own repo. There are pros and cons to using a modular vs mono repo approach. For example, in the case of the python-ci installer, it is included in the download repo because it is used across multiple repos and is okay to be accessed by any user.
+### Writing an Installer
+
+When writing an installer, there are tradeoffs to consider. 
+
+The installer can be included in `radiasoft/download/installers`, or it can be located in its own repo. There are pros and cons to using a modular vs mono repo approach. For example, in the case of the python-ci installer, it is included in the download repo because it is used across multiple repos and is okay to be accessed by any user.
 
 There are also decisions to make about the resources the installer will use and how it will get them. 
 
@@ -23,13 +27,29 @@ Installers can call other installers with `install_repo` or `install_repo_eval`.
 
 Files that need to be passed from the installer can be provided as heredocs, such as the scripts in `sirepo-ci-build`.
 
+### Parameters
+
+Parameters 
+Parameters can be passed on the command line before the installer name, or they can be set as environment variables. Using environment variables can be more convenient if you tend to use the same settings (for example, if you are developing and always want to enable `$install_debug` and `$install_verbose`).
+
+#### Install Channel
+Passing `alpha`/`beta`/`dev`/`prod` sets `$install_channel` to the channel passed. `$install_channel` is used to pull the correct version of an image from Docker. If not passed, `$install_channel` defaults to `prod`.
+
+#### Debug
+Passing `debug` enables `$install_debug` to provide debug output during the install, which includes a complete trace of all shell commands (i.e. set -x is called). 
+
+#### Quiet/Verbose
+Passing `quiet`/`verbose` toggles `$install_verbose` which, if enabled, provides additional logging output during the install. 
+`quiet` also disables debug output.
+
+#### Additional Arguments
+Additional arguments are added to `$install_extra_args` and passed to the installer's main function.
+
 ### What happens before an installer is run
 
-[this should be explained later, try to get to the main points first]
 If you have set the environment variable `$install_server` (see [Development Notes](FIXME)), the local version of `download/bin/install.sh` will be used.
 Otherwise, github.com is the default install server (this is used as the install server in production).
 
-[describe this less literally. what's the purpose of an installer? how do you write an installer?]
 Once in `install.sh`, the code enters `install_main`. `install_main` goes through:
 
 1. `install_init_vars`: Initializes variables for debugging and clean install.
@@ -40,15 +60,3 @@ Once in `install.sh`, the code enters `install_main`. `install_main` goes throug
     sets `$install_repo`. Extra arguments for the installer are added to `$install_extra_args`.
 6. `install_repo`: Gets correct url to download from, and calls `install_script_eval` which calls `install_download` to download the installer, then runs the installer script (`radiasoft-download.sh`) as well as the main function (In the example above, `vagrant_sirepo_dev_main`).
 7. `install_clean`: Clean up temp dirs left over from installation.
-
-
-### Parameters
-Parameters that can be changed from the command line:
-* alpha/beta/dev/prod: sets $install_channel to the channel passed
-* debug: sets `$install_debug` and `$install_verbose` to 1
-* quiet: sets `$install_debug` and `$install_verbose` to an empty string
-* verbose: sets `$install_verbose` to 1
-
-Additional arguments are added to `install_extra_args` and passed to the installer's main function.
-
-### TODO How to Debug
