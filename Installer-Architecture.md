@@ -15,17 +15,13 @@ Both of these commands will run a version of [`index.sh`](https://github.com/rad
 
 ### Writing an Installer
 
-When writing an installer, there are tradeoffs to consider. 
+There are decisions to be made when writing an installer. 
 
 The installer can be included in `radiasoft/download/installers`, or it can be located in its own repo. There are pros and cons to using a modular vs mono repo approach. For example, in the case of the python-ci installer, it is included in the download repo because it is used across multiple repos and is okay to be accessed by any user.
 
-There are also decisions to make about the resources the installer will use and how it will get them. 
+You will need to determine what resources (parameters, files, packages, etc.) the installer will need and how it will access them. Files that need to be passed from the installer can be provided as heredocs, such as the scripts in `sirepo-ci-build`. Installers can download and install other installers with `install_repo` or `install_repo_eval`. 
 
 Parameters can be cascaded from the installer. For example, `build_docker_post_hook` is passed from `sirepo-ci-build` when calling `install_repo container-build` and ends up being used in `radiasoft/containers` `build_image()`.
-
-Installers can call other installers with `install_repo` or `install_repo_eval`.
-
-Files that need to be passed from the installer can be provided as heredocs, such as the scripts in `sirepo-ci-build`.
 
 ### Parameters
 
