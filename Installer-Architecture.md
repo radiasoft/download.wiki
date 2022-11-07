@@ -17,9 +17,9 @@ Both of these commands will run a version of [`index.sh`](https://github.com/rad
 
 There are decisions to be made when writing an installer. 
 
-The installer can be included in `radiasoft/download/installers`, or it can be located in its own repo. There are pros and cons to using a modular vs mono repo approach. For example, in the case of the python-ci installer, it is included in the download repo because it is used across multiple repos and is okay to be accessed by any user.
+The installer can be included in `radiasoft/download/installers`, or it can be located in its own repo. There are pros and cons to using a modular vs mono repo approach. For example, in the case of the `python-ci` installer, it is included in the download repo because it is used across multiple repos and is okay to be accessed by any user. Other repos, such as radiasoft/jupyter.radiasoft.org, can be found separately.
 
-You will need to determine what resources (parameters, files, packages, etc.) the installer will need and how it will access them. Files that need to be passed from the installer can be provided as heredocs, such as the scripts in `sirepo-ci-build`. Installers can download and install other installers with `install_repo` or `install_repo_eval`. 
+You will need to determine what resources (parameters, files, packages, etc.) the installer will need and how it will access them. Files that need to be passed from the installer can be provided as heredocs, such as the scripts in `sirepo-ci-build`. Installers can download and install other installers with `install_repo_eval`. For example, `ci-pull-request` uses `install_repo_eval` to call `python-ci`.
 
 Parameters can be cascaded from the installer. For example, `build_docker_post_hook` is passed from `sirepo-ci-build` when calling `install_repo container-build` and ends up being used in `radiasoft/containers` `build_image()`.
 
@@ -43,7 +43,7 @@ Additional arguments are added to `$install_extra_args` and passed to the instal
 
 ### What happens before an installer is run
 
-If you have set the environment variable `$install_server` (see [Development Notes](FIXME)), the local version of `download/bin/install.sh` will be used.
+If you have set the environment variable `$install_server` (see [Development Notes](https://github.com/radiasoft/download#development-notes)), the local version of `download/bin/install.sh` will be used.
 Otherwise, github.com is the default install server (this is used as the install server in production).
 
 Once in `install.sh`, the code enters `install_main`. `install_main` goes through:
