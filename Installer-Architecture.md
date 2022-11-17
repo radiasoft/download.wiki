@@ -42,6 +42,11 @@ For example, `build_docker_post_hook` is passed from
 [sirepo-ci-build](https://github.com/radiasoft/download/blob/master/installers/sirepo-ci-build/radiasoft-download.sh) 
 when calling `install_repo container-build` and ends up being used in [`radiasoft/containers` `build_image()`](https://github.com/radiasoft/containers/blob/master/bin/build-docker.sh#L29).
 
+### installers/rpm-codes
+`installers/rpm-code/codes` contains installers for rpms for external codes and other utilities used in Sirepo and other Radiasoft repos. These installers may install necessary dependencies, then download, build, and install the rpm for the code.
+
+See [installers/rpm-code/README.md](https://github.com/radiasoft/download/blob/master/installers/rpm-code/README.md) for instructions on how to start the dev server for these installers, build rpm-code container, and build packages.
+
 ### Parameters
 
 Parameters 
