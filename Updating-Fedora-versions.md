@@ -1,0 +1,7 @@
+## Updating Fedora versions
+Our docker images are all based on Fedora. Periodically we updated Fedora versions (we aim for every even number 36, 38...). When we update Fedora versions we use the latest compilers, hdf5, etc from the package repos. These updates generally result in updates needing to be made to codes (ex stricter compilers catch new bugs).
+
+## Updating codes
+When codes are being updated as part of a Fedora update here are some lessons learned that may be useful:
+- Work on one code at a time. Get it building, run Sirepo tests for it, and click around the app. In the past we have updated all codes, then run the tests, then clicked. It is easier to work on one code at a time so context isn't lost (ex if you find a bug while clicking around you may have forgotten what you did in the initial update)
+- It is easier to not update codes. When updating Fedora and a code doesn't compile you usually have two options. 1. update the code to a newer version that might work with newer compilers etc. 2. Patch the code (ex change compiler flags, update calls to mpi) to work with the new compilers. We have learned that it is better to take option 2. Stick with a known working version of a code and make it work with the new system. The codes tend to be changed in backwards incompatible ways so if you were to update the code then Sirepo will have to change to support the update.
