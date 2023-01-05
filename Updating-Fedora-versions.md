@@ -1,5 +1,5 @@
 ## Updating Fedora versions
-Our docker images are all based on Fedora. Periodically we updated Fedora versions (we aim for every even number 36, 38...). When we update Fedora versions we use the latest compilers, hdf5, etc from the package repos. These updates generally result in updates needing to be made to codes (ex stricter compilers catch new bugs).
+Our docker images are all based on Fedora. Periodically we updated Fedora versions (we aim for every even number 36, 38, etc). When we update Fedora versions we use the latest compilers, hdf5, etc from the package repos. These updates generally result in updates needing to be made to codes (ex stricter compilers catch new bugs).
 
 ## Updating codes
 When codes are being updated as part of a Fedora update here are some lessons learned that may be useful:
