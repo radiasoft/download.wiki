@@ -80,5 +80,5 @@ Once in `install.sh`, the code enters `install_main`. `install_main` goes throug
 4. `install_log install_main`: Logs the time entered install_main to `$install_log_file`
 5. `install_args "$@"`: Handles arguments passed from the command line (alpha, debug, verbose, etc). Also
     sets `$install_repo`. Extra arguments for the installer are added to `$install_extra_args`.
-6. `install_repo`: Gets correct url to download from, and calls `install_script_eval` which calls `install_download` to download the installer, then runs the installer script (`radiasoft-download.sh`) as well as the main function (In the example above, `vagrant_sirepo_dev_main`).
+6. `install_repo_internal`: Gets correct url to download from, and calls `install_script_eval` which calls `install_download` to download the installer, then runs the installer script (`radiasoft-download.sh`) as well as the main function (In the example above, `vagrant_sirepo_dev_main`).
 7. `install_clean`: Clean up temp dirs left over from installation.
