@@ -47,9 +47,7 @@ when calling `install_repo container-build` and ends up being used in [`radiasof
 
 See [installers/rpm-code/README.md](https://github.com/radiasoft/download/blob/master/installers/rpm-code/README.md) for instructions on how to start the dev server for these installers, build rpm-code container, and build packages.
 
-### Parameters
-
-Parameters 
+### Parameters 
 Parameters can be passed on the command line before the installer name, or they can be set as environment variables. 
 Using environment variables can be more convenient if you tend to use the same settings 
 (for example, if you are developing and always want to enable `$install_debug` and `$install_verbose`).
